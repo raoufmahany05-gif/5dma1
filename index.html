@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة أبطال مدارس الأحد - سفر التكوين</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <header class="scoreboard">
+        <!-- فريق أبو سيفين ومكان صورته -->
+        <div class="team" id="team1">
+            <div class="avatar-container">
+                <img src="StPhilo.jpeg" alt="مارجرجس أبو سيفين" class="team-avatar">
+            </div>
+            <h2>فريق أبو سيفين ⚔️</h2>
+            <p class="score" id="score1">0</p>
+        </div>
+        
+        <!-- لوحة التحكم في المنتصف ومكان لوجو الخدمة -->
+        <div class="controls">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="لوجو الخدمة" class="service-logo">
+            </div>
+            <h3 id="current-turn">الدور الآن: فريق أبو سيفين</h3>
+            <button onclick="resetGame()" class="reset-btn">إعادة ضبط اللعبة 🔄</button>
+        </div>
+
+        <!-- فريق القديسة دميانا ومكان صورتها -->
+        <div class="team" id="team2">
+            <div class="avatar-container">
+                <img src="القديسة-دميانة.jpg" alt="القديسة دميانا" class="team-avatar">
+            </div>
+            <h2>فريق القديسة دميانا 👑</h2>
+            <p class="score" id="score2">0</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid-container" id="grid"></div>
+    </main>
+
+    <div id="question-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="question-text">نص السؤال يظهر هنا</h2>
+            
+            <div class="timer-container">
+                <div id="timer-bar" class="timer-bar"></div>
+                <p id="timer-text">40 ثانية</p>
+            </div>
+
+            <div class="modal-controls">
+                <button id="toggle-timer-btn" onclick="toggleTimer()">إيقاف الوقت ⏸️</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-correct" onclick="answerCorrect()">إجابة صحيحة ✅</button>
+                <button class="btn-wrong" onclick="answerWrong()">إجابة خاطئة / سرقة ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
